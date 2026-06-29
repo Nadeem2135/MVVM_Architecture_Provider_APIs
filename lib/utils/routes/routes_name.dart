@@ -10,4 +10,7 @@ class RoutesName {
   // home routes name
   static const String home = "home_screen";
 
+
+  // home routes name
+  static const String splash = "splash_screen";
 }

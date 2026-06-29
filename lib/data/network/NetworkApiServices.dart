@@ -35,7 +35,7 @@ class NetworkApiServices extends BaseApiServices{
     dynamic responseJson;
     try
     {
-      final response = await http.post(Uri.parse(url,), body: data, headers: {'x-api-key' : 'enter your own api key'}).timeout(Duration(seconds: 10));
+      final response = await http.post(Uri.parse(url,), body: data, headers: {'x-api-key' : 'your api key here'}).timeout(Duration(seconds: 10));
       responseJson = returnResponse(response);
 
     }on SocketException{
