@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mvvm_r_provider/utils/routes/routes.dart';
 import 'package:mvvm_r_provider/utils/routes/routes_name.dart';
-import 'package:mvvm_r_provider/view/Login.dart';
+import 'package:mvvm_r_provider/view/Splash.dart';
 import 'package:mvvm_r_provider/view_model/auth_view_model.dart';
 import 'package:mvvm_r_provider/view_model/user_view_model.dart';
 import 'package:provider/provider.dart';
@@ -26,7 +26,7 @@ class MyApp extends StatelessWidget {
           theme: ThemeData(
               primarySwatch: Colors.deepPurple
           ),
-          initialRoute: RoutesName.splash,
+          home: SplashScreen(),
           onGenerateRoute: Routes.generateRoute
       ),
     );

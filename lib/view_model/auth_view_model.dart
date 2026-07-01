@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
+import 'package:mvvm_r_provider/model/user_model.dart';
 import 'package:mvvm_r_provider/repository/auth_repository.dart';
 import 'package:mvvm_r_provider/utils/routes/routes_name.dart';
 import 'package:mvvm_r_provider/utils/utils.dart';
+import 'package:mvvm_r_provider/view_model/user_view_model.dart';
+import 'package:provider/provider.dart';
 
 class AuthViewModel with ChangeNotifier{
 
@@ -29,6 +32,14 @@ class AuthViewModel with ChangeNotifier{
     _myRepo.loginApi(data).then((value){
       if (kDebugMode) {
         setLoading(false);
+
+        final uP = Provider.of<UserViewModel>(context, listen: false);
+        uP.saveUser(
+          UserModel(
+            token: value['token'].toString()
+          )
+        );
+
         Utils.flushBarErrorMessage("Login Successfull", context);
         Navigator.pushNamed(context, RoutesName.home);
         print(value.toString());

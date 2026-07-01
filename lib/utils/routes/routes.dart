@@ -5,6 +5,7 @@ import 'package:mvvm_r_provider/view/Login.dart';
 import 'package:mvvm_r_provider/view/SignUp.dart';
 import 'package:mvvm_r_provider/view/Splash.dart';
 
+
 class Routes {
 
   static MaterialPageRoute generateRoute(RouteSettings settings){
@@ -20,8 +21,6 @@ class Routes {
       case RoutesName.signup:
         return MaterialPageRoute(builder: (BuildContext context) => SignUpScreen());
 
-      case RoutesName.splash:
-        return MaterialPageRoute(builder: (BuildContext context) => SplashScreen());
 
         default:
           return MaterialPageRoute(builder: (_){
